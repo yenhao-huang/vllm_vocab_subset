@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+# mC4 原始語料（約 3.9 GB），用 src/tools/download_mc4_validation.sh 重新下載
+data/raw/mc4_validation/

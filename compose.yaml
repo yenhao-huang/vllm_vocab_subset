@@ -1,0 +1,59 @@
+# vLLM + vllm_vocab_subset plugin，在本目錄執行：
+#   docker compose up -d                                   # 啟用 plugin（預設 zh_en_99）
+#   SUBSET= docker compose up -d                           # 不啟用（baseline）
+#   SUBSET=/plugin/data/zh_en_999.npy docker compose up -d # 換保留清單
+#   docker compose logs -f gemma | grep "vocab subset"     # 確認 plugin 生效
+#   docker compose down
+# serve 參數和 docs/perf.md 的量測（results/20261110/*.server.log）相同：線上 FP8 量化、FP8 KV cache（固定 2 GiB）、
+# --enforce-eager、--linear-backend torch、--max-num-seqs 3、--max-num-batched-tokens 4096。
+# 可用 MODEL_DIR、COMPAT_DIR、PORT 覆寫預設路徑和 port；GPU_MEM 覆寫 GPU 記憶體比例（預設 0.45，KV 大小固定，只影響啟動檢查）。
+name: vllm-vocab-subset
+services:
+  gemma:
+    image: vllm/vllm-openai:v0.32.0-cu129
+    pull_policy: missing
+    restart: unless-stopped
+    entrypoint: ["bash", "-c"]
+    command:
+      - >-
+        mkdir -p /tmp/p && cp -r /plugin/pyproject.toml /plugin/src /tmp/p &&
+        pip install -q --no-deps --no-build-isolation /tmp/p &&
+        exec vllm serve /model
+        --served-model-name gemma-4-26b-a4b
+        --gpu-memory-utilization ${GPU_MEM:-0.45}
+        --kv-cache-memory-bytes 2147483648
+        --dtype bfloat16
+        --quantization fp8
+        --kv-cache-dtype fp8
+        --linear-backend torch
+        --enforce-eager
+        --trust-remote-code
+        --max-model-len 8192
+        --max-num-seqs 3
+        --max-num-batched-tokens 4096
+        --enable-prefix-caching
+        --enable-auto-tool-choice
+        --tool-call-parser gemma4
+        --reasoning-parser gemma4
+        --chat-template /model/chat_template.jinja
+    environment:
+      LMHEAD_VOCAB_SUBSET_PATH: ${SUBSET-/plugin/data/zh_en_99.npy}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      # 這台機器的 image 需要 CUDA 13 compat 函式庫，和 plugin 無關
+      LD_LIBRARY_PATH: /opt/compat-cu13:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    ports:
+      - "${PORT:-8000}:8000"
+    ipc: host
+    volumes:
+      - .:/plugin:ro
+      - ${MODEL_DIR:-/home/wingene/transformers_models/gemma-4-26B-A4B-it}:/model:ro
+      - ${COMPAT_DIR:-/workspace/nhi_agent/vllm/compat-cu13}:/opt/compat-cu13:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

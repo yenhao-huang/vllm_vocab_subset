@@ -1,0 +1,28 @@
+{
+  "profile": "zh_en_99",
+  "extra": {
+    "data/en_tokens_keep_cov99.npy": {
+      "ids": 76743,
+      "filter": "ascii",
+      "skipped_by_filter": 1437,
+      "new": 73814
+    }
+  },
+  "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "vocab_size": 262144,
+  "kept": 98514,
+  "kept_pct": 37.58,
+  "by_class": {
+    "extra:en_tokens_keep_cov99.npy": 73814,
+    "han": 19259,
+    "ascii_nonletter": 4411,
+    "cjk_punct": 718,
+    "byte": 256,
+    "space": 31,
+    "special": 24,
+    "template_word": 1
+  },
+  "template_words": [
+    "thought"
+  ]
+}

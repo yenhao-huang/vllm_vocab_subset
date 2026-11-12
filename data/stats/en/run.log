@@ -1,0 +1,186 @@
+100,000 docs  85,443,551 tokens  7.52 M tok/s
+200,000 docs  172,429,513 tokens  7.49 M tok/s
+300,000 docs  258,226,849 tokens  7.48 M tok/s
+400,000 docs  344,143,779 tokens  7.47 M tok/s
+500,000 docs  429,051,739 tokens  7.44 M tok/s
+600,000 docs  514,559,878 tokens  7.43 M tok/s
+700,000 docs  601,010,783 tokens  7.41 M tok/s
+800,000 docs  685,853,272 tokens  7.40 M tok/s
+900,000 docs  771,633,588 tokens  7.39 M tok/s
+1,000,000 docs  857,821,888 tokens  7.37 M tok/s
+1,100,000 docs  943,090,683 tokens  7.36 M tok/s
+1,200,000 docs  1,029,630,184 tokens  7.35 M tok/s
+1,300,000 docs  1,114,308,962 tokens  7.34 M tok/s
+1,400,000 docs  1,199,377,766 tokens  7.33 M tok/s
+1,500,000 docs  1,285,434,938 tokens  7.32 M tok/s
+1,600,000 docs  1,370,729,622 tokens  7.30 M tok/s
+1,700,000 docs  1,457,116,373 tokens  7.29 M tok/s
+1,800,000 docs  1,542,755,390 tokens  7.28 M tok/s
+1,900,000 docs  1,628,920,215 tokens  7.27 M tok/s
+2,000,000 docs  1,714,130,756 tokens  7.26 M tok/s
+2,100,000 docs  1,799,898,464 tokens  7.25 M tok/s
+2,200,000 docs  1,886,763,359 tokens  7.24 M tok/s
+2,300,000 docs  1,973,674,714 tokens  7.23 M tok/s
+2,400,000 docs  2,059,736,172 tokens  7.23 M tok/s
+2,500,000 docs  2,145,368,860 tokens  7.22 M tok/s
+2,600,000 docs  2,231,477,715 tokens  7.21 M tok/s
+2,700,000 docs  2,317,056,972 tokens  7.20 M tok/s
+2,800,000 docs  2,403,176,028 tokens  7.19 M tok/s
+2,900,000 docs  2,488,669,758 tokens  7.18 M tok/s
+3,000,000 docs  2,573,776,402 tokens  7.17 M tok/s
+{
+  "docs": 3083850,
+  "tokens": 2646221627,
+  "seconds": 370.1,
+  "distinct_used": 230440,
+  "coverage": {
+    "0.99": {
+      "k": 76743,
+      "pct_of_vocab": 29.28,
+      "by_class": {
+        "ascii_letter": 73815,
+        "ascii_nonletter": 1367,
+        "other_script": 1286,
+        "han": 151,
+        "byte": 93,
+        "space": 31
+      }
+    },
+    "0.999": {
+      "k": 127628,
+      "pct_of_vocab": 48.69,
+      "by_class": {
+        "ascii_letter": 111951,
+        "other_script": 9866,
+        "han": 2998,
+        "ascii_nonletter": 2659,
+        "byte": 123,
+        "space": 31
+      }
+    },
+    "0.9999": {
+      "k": 181128,
+      "pct_of_vocab": 69.09,
+      "by_class": {
+        "ascii_letter": 130923,
+        "other_script": 35646,
+        "han": 10875,
+        "ascii_nonletter": 3524,
+        "byte": 129,
+        "space": 31
+      }
+    },
+    "0.99999": {
+      "k": 212855,
+      "pct_of_vocab": 81.2,
+      "by_class": {
+        "ascii_letter": 135862,
+        "other_script": 57627,
+        "han": 15281,
+        "ascii_nonletter": 3923,
+        "byte": 130,
+        "space": 31,
+        "special": 1
+      }
+    },
+    "1.0": {
+      "k": 230440,
+      "pct_of_vocab": 87.91,
+      "by_class": {
+        "ascii_letter": 137016,
+        "other_script": 71679,
+        "han": 17466,
+        "ascii_nonletter": 4117,
+        "byte": 130,
+        "space": 31,
+        "special": 1
+      }
+    }
+  },
+  "probes": {
+    "▁the": {
+      "id": 506,
+      "count": 57440756,
+      "rank": 5,
+      "per_million": 21706.71
+    },
+    "▁with": {
+      "id": 607,
+      "count": 10475286,
+      "rank": 28,
+      "per_million": 3958.58
+    },
+    "▁pour": {
+      "id": 2637,
+      "count": 31812,
+      "rank": 7517,
+      "per_million": 12.02
+    },
+    "▁die": {
+      "id": 1778,
+      "count": 85089,
+      "rank": 2921,
+      "per_million": 32.15
+    },
+    "▁der": {
+      "id": 1556,
+      "count": 45701,
+      "rank": 5402,
+      "per_million": 17.27
+    },
+    "▁und": {
+      "id": 941,
+      "count": 59928,
+      "rank": 4137,
+      "per_million": 22.65
+    },
+    "▁les": {
+      "id": 1640,
+      "count": 24026,
+      "rank": 9606,
+      "per_million": 9.08
+    },
+    "▁yang": {
+      "id": 2826,
+      "count": 9036,
+      "rank": 20738,
+      "per_million": 3.41
+    },
+    "▁dan": {
+      "id": 2868,
+      "count": 15548,
+      "rank": 13765,
+      "per_million": 5.88
+    },
+    "▁mga": {
+      "id": 15478,
+      "count": 1468,
+      "rank": 66737,
+      "per_million": 0.55
+    },
+    "▁numpy": {
+      "id": 16908,
+      "count": 355,
+      "rank": 104135,
+      "per_million": 0.13
+    },
+    "ization": {
+      "id": 1854,
+      "count": 98119,
+      "rank": 2524,
+      "per_million": 37.08
+    },
+    "▁Yang": {
+      "id": 18950,
+      "count": 15081,
+      "rank": 14136,
+      "per_million": 5.7
+    },
+    "▁Les": {
+      "id": 6846,
+      "count": 23208,
+      "rank": 9900,
+      "per_million": 8.77
+    }
+  }
+}

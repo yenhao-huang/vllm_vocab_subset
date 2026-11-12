@@ -1,0 +1,59 @@
+=== subset_zh_en_99 (SUBSET=/plugin/data/keep_ids_zh_en_99.npy) 2026-11-10T04:13:05+00:00
+ Network gemma-vocab-subset_default Creating 
+ Network gemma-vocab-subset_default Creating 
+ Network gemma-vocab-subset_default Created 
+ Network gemma-vocab-subset_default Created 
+ Container gemma-vocab-subset-gemma-1 Creating 
+ Container gemma-vocab-subset-gemma-1 Created 
+ Container gemma-vocab-subset-gemma-1 Starting 
+ Container gemma-vocab-subset-gemma-1 Started 
+gemma-1  | vocab subset plugin patched Gemma4ForCausalLM (98514 ids from /plugin/data/keep_ids_zh_en_99.npy)
+gemma-1  | vocab subset plugin patched Gemma4ForCausalLM (98514 ids from /plugin/data/keep_ids_zh_en_99.npy)
+gemma-1  | (EngineCore pid=230) INFO 11-10 04:16:54 [model_runner.py:424] Model loading took 25.78 GiB memory and 205.677866 seconds
+gemma-1  | vocab subset active: lm_head 262144 -> 98514 rows (37.6%), extra 529.1 MiB
+{
+  "label": "subset_zh_en_99",
+  "decode_tok_s_median": 41.059058978977546,
+  "concurrent_sum_decode_tok_s_median": 81.34363110014769,
+  "chat_samples": {
+    "請用三句話介紹台灣的夜市文化。": "這裡有三句話為您介紹台灣的夜市文化：\n\n1. 台灣夜市是集美食、娛樂與購物於一體的在地生活縮影，也是感受台灣熱情與活力最直接的方式。\n2. 從經典的小吃如珍珠奶茶、臭豆腐到各式創意料理，夜市提供了豐富多樣且平價的味蕾饗宴。\n3. 對於台灣人而言，夜市不僅是深夜覓食的首選，更是與親友聚會、體驗在地人情味的社交核心。",
+    "請說明什麼是 GPU，以及它和 CPU 的差別。": "簡單來說，**CPU（中央處理器）** 是電腦的「大腦」，負責處理各種複雜的邏輯判斷與指令；而 **GPU（圖形處理器）** 則是電腦的「專業勞動力」，擅長同時處理大量重複且簡單的計算任務。\n\n以下我將從定義、運作原理以及兩者的核心差異三個面向來詳細說明。\n\n---\n\n### 1. 什麼是 CPU (Central Processing Unit)？\n**CPU 被稱為「中央處理器」**，它是電腦運作的核心。無論你是在滑網頁、打字、執行作業系統，還是運行複雜的程式碼，CPU 都必須參與。\n\n*   **特點：** 擅長「序列處理」（Serial Processing），也就是一個接一個地處理指令。\n*   **功能：** 負責邏輯判斷（如果 A 發生，就做 B）、控制硬體、管理記憶體、",
+    "Explain what a hash table is in two sentences.": "A hash table is a data structure that stores information in key-value pairs for highly efficient retrieval. It uses a mathematical function, called a hash function, to transform a unique key into an index within an array where the corresponding value is stored."
+  }
+}
+ Container gemma-vocab-subset-gemma-1 Stopping 
+ Container gemma-vocab-subset-gemma-1 Stopped 
+ Container gemma-vocab-subset-gemma-1 Removing 
+ Container gemma-vocab-subset-gemma-1 Removed 
+ Network gemma-vocab-subset_default Removing 
+ Network gemma-vocab-subset_default Removed 
+=== subset_zh_en_999 (SUBSET=/plugin/data/keep_ids_zh_en_999.npy) 2026-11-10T04:18:43+00:00
+ Network gemma-vocab-subset_default Creating 
+ Network gemma-vocab-subset_default Creating 
+ Network gemma-vocab-subset_default Created 
+ Network gemma-vocab-subset_default Created 
+ Container gemma-vocab-subset-gemma-1 Creating 
+ Container gemma-vocab-subset-gemma-1 Created 
+ Container gemma-vocab-subset-gemma-1 Starting 
+ Container gemma-vocab-subset-gemma-1 Started 
+gemma-1  | vocab subset plugin patched Gemma4ForCausalLM (136650 ids from /plugin/data/keep_ids_zh_en_999.npy)
+gemma-1  | vocab subset plugin patched Gemma4ForCausalLM (136650 ids from /plugin/data/keep_ids_zh_en_999.npy)
+gemma-1  | (EngineCore pid=230) INFO 11-10 04:22:22 [model_runner.py:424] Model loading took 25.78 GiB memory and 193.444429 seconds
+gemma-1  | vocab subset active: lm_head 262144 -> 136650 rows (52.1%), extra 734.0 MiB
+{
+  "label": "subset_zh_en_999",
+  "decode_tok_s_median": 38.78594073424653,
+  "concurrent_sum_decode_tok_s_median": 74.08907226776267,
+  "chat_samples": {
+    "請用三句話介紹台灣的夜市文化。": "這裡有三句話為您介紹台灣的夜市文化：\n\n1. 台灣夜市是集美食、娛樂與購物於一體的在地生活縮影，也是感受台灣熱情與活力最直接的方式。\n2. 從經典的小吃如珍珠奶茶、臭豆腐到各式創意料理，夜市提供了豐富多樣且平價的味蕾饗宴。\n3. 對於台灣人而言，夜市不僅是深夜覓食的首選，更是與親友聚會、體驗在地人情味的社交核心。",
+    "請說明什麼是 GPU，以及它和 CPU 的差別。": "簡單來說，**CPU（中央處理器）** 是電腦的「大腦」，負責處理各種複雜的邏輯判斷與指令；而 **GPU（圖形處理器）** 則是電腦的「專業勞動力」，擅長同時處理大量重複且簡單的計算任務。\n\n以下我將從定義、運作原理以及兩者的核心差異三個面向來詳細說明。\n\n---\n\n### 1. 什麼是 CPU (Central Processing Unit)？\n**CPU 被稱為「中央處理器」**，它是電腦運作的核心。無論你是在滑網頁、打字、執行作業系統，還是運行複雜的程式碼，CPU 都必須參與。\n\n*   **特點：** 擅長「序列處理」（Sequential Processing），也就是一個接一個地完成任務。\n*   **功能：** 負責邏輯判斷（如果 A 發生，就做 B）、控制硬體、管理記憶體、",
+    "Explain what a hash table is in two sentences.": "A hash table is a data structure that stores information in key-value pairs for highly efficient retrieval. It uses a mathematical function, called a hash function, to transform a unique key into an index within an array where the corresponding value is stored."
+  }
+}
+ Container gemma-vocab-subset-gemma-1 Stopping 
+ Container gemma-vocab-subset-gemma-1 Stopped 
+ Container gemma-vocab-subset-gemma-1 Removing 
+ Container gemma-vocab-subset-gemma-1 Removed 
+ Network gemma-vocab-subset_default Removing 
+ Network gemma-vocab-subset_default Removed 
+=== done 2026-11-10T04:23:40+00:00

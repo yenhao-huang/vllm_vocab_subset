@@ -1,0 +1,84 @@
+{
+  "label": "subset_zh_en_999",
+  "decode_32_128": [
+    {
+      "ttft_s": 0.0710905360756442,
+      "elapsed_s": 3.3454728920478374,
+      "events": 128,
+      "decode_tok_s": 38.78594073424653
+    },
+    {
+      "ttft_s": 0.07360770693048835,
+      "elapsed_s": 3.3542822629678994,
+      "events": 128,
+      "decode_tok_s": 38.711550880986486
+    },
+    {
+      "ttft_s": 0.07162671501282603,
+      "elapsed_s": 3.3456679249648005,
+      "events": 128,
+      "decode_tok_s": 38.78998212177754
+    },
+    {
+      "ttft_s": 0.07276497199200094,
+      "elapsed_s": 3.3490493550198153,
+      "events": 128,
+      "decode_tok_s": 38.76342379126184
+    },
+    {
+      "ttft_s": 0.07017567497678101,
+      "elapsed_s": 3.3435810660012066,
+      "events": 128,
+      "decode_tok_s": 38.79751660097769
+    }
+  ],
+  "decode_tok_s_median": 38.78594073424653,
+  "concurrent_2048_128_x3": [
+    [
+      {
+        "ttft_s": 2.251457859063521,
+        "elapsed_s": 6.874274689005688,
+        "events": 128,
+        "decode_tok_s": 27.472427455359252
+      },
+      {
+        "ttft_s": 1.0741687869885936,
+        "elapsed_s": 6.858790898928419,
+        "events": 128,
+        "decode_tok_s": 21.954761701350204
+      },
+      {
+        "ttft_s": 1.0732286110287532,
+        "elapsed_s": 6.857797313947231,
+        "events": 128,
+        "decode_tok_s": 21.95496441003889
+      }
+    ],
+    [
+      {
+        "ttft_s": 1.0776195650687441,
+        "elapsed_s": 6.119555362034589,
+        "events": 128,
+        "decode_tok_s": 25.188738039152845
+      },
+      {
+        "ttft_s": 1.325959397945553,
+        "elapsed_s": 6.132959277951159,
+        "events": 128,
+        "decode_tok_s": 26.419805111343564
+      },
+      {
+        "ttft_s": 1.0757321720011532,
+        "elapsed_s": 6.117926240898669,
+        "events": 128,
+        "decode_tok_s": 25.187447818280578
+      }
+    ]
+  ],
+  "concurrent_sum_decode_tok_s_median": 74.08907226776267,
+  "chat_samples": {
+    "請用三句話介紹台灣的夜市文化。": "這裡有三句話為您介紹台灣的夜市文化：\n\n1. 台灣夜市是集美食、娛樂與購物於一體的在地生活縮影，也是感受台灣熱情與活力最直接的方式。\n2. 從經典的小吃如珍珠奶茶、臭豆腐到各式創意料理，夜市提供了豐富多樣且平價的味蕾饗宴。\n3. 對於台灣人而言，夜市不僅是深夜覓食的首選，更是與親友聚會、體驗在地人情味的社交核心。",
+    "請說明什麼是 GPU，以及它和 CPU 的差別。": "簡單來說，**CPU（中央處理器）** 是電腦的「大腦」，負責處理各種複雜的邏輯判斷與指令；而 **GPU（圖形處理器）** 則是電腦的「專業勞動力」，擅長同時處理大量重複且簡單的計算任務。\n\n以下我將從定義、運作原理以及兩者的核心差異三個面向來詳細說明。\n\n---\n\n### 1. 什麼是 CPU (Central Processing Unit)？\n**CPU 被稱為「中央處理器」**，它是電腦運作的核心。無論你是在滑網頁、打字、執行作業系統，還是運行複雜的程式碼，CPU 都必須參與。\n\n*   **特點：** 擅長「序列處理」（Sequential Processing），也就是一個接一個地完成任務。\n*   **功能：** 負責邏輯判斷（如果 A 發生，就做 B）、控制硬體、管理記憶體、",
+    "Explain what a hash table is in two sentences.": "A hash table is a data structure that stores information in key-value pairs for highly efficient retrieval. It uses a mathematical function, called a hash function, to transform a unique key into an index within an array where the corresponding value is stored."
+  }
+}

@@ -1,0 +1,62 @@
+# 原版 vLLM（不載入 vllm_vocab_subset plugin），用來和 ../compose.yaml 比較。
+# serve 參數和 ../compose.yaml 相同（也和 docs/perf.md 的量測相同：FP8 量化、FP8 KV cache、--enforce-eager）；port 預設 8001、GPU 記憶體 0.45，可和 plugin 版同時執行。
+#   docker compose -f eval/compose.baseline.yaml up -d
+#   docker compose -f eval/compose.baseline.yaml down
+# 可用 MODEL_DIR、COMPAT_DIR、PORT、GPU_MEM 覆寫預設值。
+name: vllm-vocab-subset-baseline
+services:
+  gemma:
+    image: vllm/vllm-openai:v0.32.0-cu129
+    pull_policy: missing
+    restart: unless-stopped
+    command:
+      - /model
+      - --served-model-name
+      - gemma-4-26b-a4b
+      - --gpu-memory-utilization
+      - ${GPU_MEM:-0.45}
+      - --kv-cache-memory-bytes
+      - "2147483648"
+      - --dtype
+      - bfloat16
+      - --quantization
+      - fp8
+      - --kv-cache-dtype
+      - fp8
+      - --linear-backend
+      - torch
+      - --enforce-eager
+      - --trust-remote-code
+      - --max-model-len
+      - "8192"
+      - --max-num-seqs
+      - "3"
+      - --max-num-batched-tokens
+      - "4096"
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - gemma4
+      - --reasoning-parser
+      - gemma4
+      - --chat-template
+      - /model/chat_template.jinja
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      # 這台機器的 image 需要 CUDA 13 compat 函式庫
+      LD_LIBRARY_PATH: /opt/compat-cu13:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    ports:
+      - "${PORT:-8001}:8000"
+    ipc: host
+    volumes:
+      - ${MODEL_DIR:-/home/wingene/transformers_models/gemma-4-26B-A4B-it}:/model:ro
+      - ${COMPAT_DIR:-/workspace/nhi_agent/vllm/compat-cu13}:/opt/compat-cu13:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
