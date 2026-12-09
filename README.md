@@ -2,9 +2,37 @@
 
 This vLLM plugin speeds up generation by computing logits for a smaller vocabulary. The output layer (`lm_head`) reads fewer weights per step.
 
+## Requirements
+
+- `tensor_parallel_size=1` and an unquantized `lm_head`.
+- **Confirm that you do not need the dropped tokens.** In the `qwen4_target_mtp` and `gemma4` modes, the model can only generate tokens in the keep list. (The `qwen4_mtp` mode does not limit output.) Each keep list drops:
+  1. **Low-frequency English words and word pieces:** tokens outside the most frequent English mC4 tokens that together cover 99% of occurrences (99.9% for `zh_en_999`). A rare word can usually still be spelled from shorter kept pieces.
+  2. **Tokens whose characters do not match the keep rules:** for example tokens that contain Japanese kana, Korean, Arabic, accented letters, emoji, or Chinese mixed with English letters.
+     - `qwen4_mtp.npy` keeps a frequent English token only if it is pure ASCII.
+     - `zh_en_99` and `zh_en_999` keep a frequent English token whatever its characters.
+
+  Han characters, CJK and full-width punctuation, ASCII symbols, byte tokens, special tokens and chat template tokens are always kept. Byte tokens let the model spell dropped text byte by byte in principle, but it was not trained to, so expect missing or reworded text.
+
+To check your own text, count its tokens that are outside the keep list. Run this in an environment with `numpy` and `tokenizers`, such as the vLLM image:
+
+```bash
+python3 - data/qwen4_mtp.npy /path/to/model/tokenizer.json sample.txt <<'EOF'
+import sys
+import numpy as np
+from tokenizers import Tokenizer
+
+keep = set(np.load(sys.argv[1]).tolist())
+tokenizer = Tokenizer.from_file(sys.argv[2])
+ids = tokenizer.encode(open(sys.argv[3], encoding="utf-8").read()).ids
+dropped = [tokenizer.decode([i]) for i in ids if i not in keep]
+print(f"{len(dropped)} of {len(ids)} tokens are outside the keep list")
+print(sorted(set(dropped))[:50])
+EOF
+```
+
 ## How to use
 
-Both models require `tensor_parallel_size=1` and an unquantized `lm_head`. Run the commands from the repository root.
+Run the commands from the repository root.
 
 ### Qwen4-35B-A3B-NVFP4
 
