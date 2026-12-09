@@ -1,0 +1,31 @@
+kernel,baseline_calls,baseline_ms,vocab_trim_calls,vocab_trim_ms
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(T1::Params),22820,1887.0,23499,2042.9
+"std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, (bool)0, (bool)1, (bool)1, (bool)0, (int)6, (bool)0, cublasGemvParamsEx<int, cubla",671,1451.1,412,45.8
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(T1::Params),9606,1061.1,9894,1155.3
+"void marlin_moe_wna16::Marlin<(long)1125899906909960, (long)562949953487106, (long)1125899906909960, (long)2814749767172868, (int)128, (int)1, (int)8, (int)4, (bool)1, (int)4, (int)1, (bool)0>(const i",10720,691.4,11040,770.1
+"std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, (bool)0, (bool)1, (bool)1, (bool)0, (int)7, (bool)0, cublasGemvParamsEx<int, cubla",309,3.7,590,742.8
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8>(T1::Params),11256,333.9,11592,322.0
+kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_fmaHcDownSiluFma_object_at__tensorptrbf16gmemalign16o38192i64div81_tensorptrbf16gmemalign16o8192i64div81_tensorptrb_0,10906,286.6,11234,290.0
+"void <unnamed>::gdn_decode_post_conv_mtp_kernel<float, (int)2, (bool)1, (int)2>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const void *, const int *, const int",3990,75.6,4110,82.9
+"void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)32, (int)128, (int)64, (int)4, (fused_moe::Activation_Type)3>>(T1::Param",268,72.4,274,76.9
+"void dot_kernel<float, (int)128, (int)0, cublasDotParams<cublasGemvTensorStridedBatched<const __nv_bfloat16>, cublasGemvTensorStridedBatched<float>>>(T4)",5453,70.9,5617,71.2
+"void reduce_1Block_kernel<float, (int)128, (int)7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStridedBatched<const __nv_bfloat16>, cublasGemvTensorStridedBatched<__nv_bfloat16>>(const T1 *",5453,51.3,5617,45.5
+_hc_combine_norm_kernel,11390,33.5,11727,30.8
+"void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",5360,28.8,5520,26.5
+"void vllm::moe::topkGating<(int)8, (int)256, (int)4, (int)16, (int)32, int, __nv_bfloat16, (vllm::moe::ScoringFunc)0, (bool)1>(const T7 *, const bool *, float *, int, T6 *, int *, int, int, int, bool,",5628,24.3,5795,26.8
+"void cutlass::Kernel<cutlass::gemm::kernel::MoeFCGemm<cutlass::gemm::threadblock::MmaMultistage<cutlass::gemm::GemmShape<(int)64, (int)128, (int)64>, cutlass::transform::threadblock::PredicatedTileAcc",134,25.1,138,26.8
+"void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bool)0, (bool)0>(T1 *, const T1 *, int, fl",10988,21.6,11315,19.6
+_qsa_sparse_paged_gqa_splitk_kernel,1608,17.0,1655,16.1
+_causal_conv1d_update_kernel,3990,16.8,4110,15.8
+_hc_gate_mix_kernel,11658,15.7,12003,14.8
+"void vllm::moe::count_and_sort_expert_tokens_kernel<int>(const T1 *, int *, int *, int *, unsigned long, int, int, int, bool, int *)",5360,14.3,5520,14.3
+"void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",5360,10.8,5520,9.7
+"void cutlass::Kernel<cutlass::gemm::kernel::MoeFCGemm<cutlass::gemm::threadblock::MmaMultistage<cutlass::gemm::GemmShape<(int)32, (int)128, (int)64>, cutlass::transform::threadblock::PredicatedTileAcc",134,9.9,137,10.1
+kernel_cutlass_kernel_vllmmodel_executorkernelslinearcute_dsl_skinny_gemmCuteSkinnyGemm_object_at__tensorptrbf16gmemalign16o14096i64div81_tensorptrbf16gmemalign16o4096i64div81_tensorptrbf_0,134,9.1,137,9.5
+_qsa_merge_splitk_kernel,1608,9.2,1655,7.3
+_qsa_prepare_kernel,1608,8.9,1655,7.7
+"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt",134,8.7,137,6.8
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_64x1_tn_align8>(T1::Params),402,8.4,411,8.4
+_qsa_mqa_paged_uniform_kernel,1463,7.3,1507,6.5
+kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_fmaHcDownSiluFma_object_at__tensorptrbf16gmemalign16o18192i64div81_tensorptrbf16gmemalign16o8192i64div81_tensorptrb_0,268,4.9,274,4.9
+_filter_kernel,133,3.1,137,2.7

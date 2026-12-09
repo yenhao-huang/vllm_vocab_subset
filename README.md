@@ -65,4 +65,6 @@ python3 src/tools/trim_vocab.py --tokenizer /Qwen4/tokenizer-compat/tokenizer.js
 
 **Qwen4.** We ran four prompts three times each, one request at a time, with 256 output tokens per request. Mean latency fell **7.2%**, from 4.881 s to 4.531 s. MTP acceptance fell from 59.1% to 58.1%. Output text differed in all 12 pairs. We did not evaluate answer quality.
 
+An nsys profile of one request shows the MTP draft `lm_head` GEMV fell from 5.25 ms to 2.69 ms per call (**−48.8%**), and its share of GPU kernel time fell from 22.4% to 12.5%. See the [Qwen4 profile report](docs/perf_qwen4.md).
+
 **Gemma4.** One of three sample prompts produced different wording. The vocabulary can limit output in other languages. See the [benchmark report](docs/perf.md) and [comparison video](docs/baseline_vs_plugin.mp4).
