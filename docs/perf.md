@@ -156,6 +156,6 @@ eval/e2e/run_ab.sh results/<日期> baseline= \
 
 要改用其他涵蓋率，用 `trim_vocab.py --coverage <p> ...` 指定。
 
-## 目錄結構
+## 相關文件
 
-目錄結構和各檔案的用途見 [README.md](../README.md#目錄結構)。
+兩種模型的啟動指令見 [README 使用方式](../README.md#使用方式)。
