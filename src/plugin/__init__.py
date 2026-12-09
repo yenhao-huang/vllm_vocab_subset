@@ -1,14 +1,15 @@
-"""vLLM general plugin: make Gemma4's lm_head compute logits only for a fixed token subset.
+"""vLLM general plugin: restrict the Gemma4 or Qwen4 MTP lm_head to a fixed token subset.
 
-Usage: set LMHEAD_VOCAB_SUBSET_PATH=<keep-list .npy>, then run vllm serve.
+Set LMHEAD_VOCAB_SUBSET_PATH for Gemma4 or QWEN4_MTP_SUBSET_PATH for
+Qwen4ExpMTP to a model-specific .npy array of token IDs.
 When the variable is unset the plugin does nothing, so one image can run both
 the baseline and the subset version.
 
-Supports only vLLM v0.32.0, tensor_parallel_size=1, and an unquantized lm_head.
+Requires tensor_parallel_size=1, and an unquantized lm_head.
 
 Flow:
 1. On startup vLLM calls register(), which replaces
-   Gemma4ForCausalLM.compute_logits with compute_logits_subset.
+   the selected model's compute_logits with compute_logits_subset.
 2. The first time the model computes logits, the kept rows of lm_head are
    copied into a small matrix.
 3. Every later step computes logits with the small matrix only; tokens not
@@ -37,33 +38,36 @@ def register() -> None:
     Note: vLLM calls this once in every process, and possibly several times in
     the same process, so it must be safe to run repeatedly.
     """
-    path = os.environ.get(ENV_VAR)
+    mtp_path = os.environ.get("QWEN4_MTP_SUBSET_PATH")
+    path = mtp_path or os.environ.get(ENV_VAR)
     if not path:
-        return  # Variable not set: plugin disabled
+        return
 
-    # Imported here so the vLLM model code is not loaded when the plugin is disabled
-    from vllm.model_executor.models.gemma4 import Gemma4ForCausalLM
+    if mtp_path:
+        from vllm.models.qwen4_exp.nvidia.mtp import Qwen4ExpMTP as model_cls
+    else:
+        from vllm.model_executor.models.gemma4 import Gemma4ForCausalLM as model_cls
 
-    if hasattr(Gemma4ForCausalLM, "vocab_subset_keep_ids"):
-        return  # Already patched; do not patch again
+    if hasattr(model_cls, "vocab_subset_keep_ids"):
+        return
 
-    # Sort and deduplicate (index_copy_ must not receive duplicate indices)
     keep_ids = np.unique(np.load(path).astype(np.int64))
-
-    # Store the keep list on the class and replace compute_logits
-    Gemma4ForCausalLM.vocab_subset_keep_ids = keep_ids
-    Gemma4ForCausalLM.compute_logits = compute_logits_subset
-
-    logger.warning("vocab subset plugin patched Gemma4ForCausalLM (%d ids from %s)",
-                   keep_ids.size, path)
+    if not keep_ids.size or keep_ids[0] < 0:
+        raise ValueError("Expected a nonempty list of nonnegative token IDs")
+    model_cls.vocab_subset_keep_ids = keep_ids
+    model_cls.compute_logits = compute_logits_subset
+    logger.warning("vocab subset plugin patched %s (%d ids from %s)",
+                   model_cls.__name__, keep_ids.size, path)
 
 
 # ---------------------------------------------------------------------------
 # 2. Replacement compute_logits
 # ---------------------------------------------------------------------------
 
-def compute_logits_subset(self, hidden_states: torch.Tensor) -> torch.Tensor:
-    """Replaces Gemma4ForCausalLM.compute_logits. `self` is the model."""
+def compute_logits_subset(
+    self, hidden_states: torch.Tensor, spec_step_idx: int = 0
+) -> torch.Tensor:
+    """Qwen4 uses the same head for every speculative step."""
     # The model does not exist yet when register() runs, so the small matrix is
     # built on the first call. That call happens during vLLM's startup
     # profiling run, after the weights have been loaded.
