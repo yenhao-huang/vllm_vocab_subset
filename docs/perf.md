@@ -158,4 +158,4 @@ eval/e2e/run_ab.sh results/<日期> baseline= \
 
 ## 相關文件
 
-兩種模型的啟動指令見 [README 使用方式](../README.md#使用方式)。
+兩種模型的啟動指令見 [README 使用方式](../README.md#how-to-use)。
