@@ -2,9 +2,13 @@
 
 This vLLM plugin speeds up generation by computing logits for a smaller vocabulary. The output layer (`lm_head`) reads fewer weights per step.
 
+## Requirements
+
+Confirm that you do not need low-frequency English tokens or tokens with Japanese, Korean, Arabic, accented letters, emoji or mixed Chinese and English.
+
 ## How to use
 
-Both models require `tensor_parallel_size=1` and an unquantized `lm_head`. Run the commands from the repository root.
+Run the commands from the repository root.
 
 ### Qwen4-35B-A3B-NVFP4
 
