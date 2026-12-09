@@ -1,4 +1,4 @@
-# vllm_vocab_subset 效能結果
+# vocab_trim 效能結果
 
 量測日期：2026-11-10
 原始資料：[`results/20261110/`](../results/20261110/)

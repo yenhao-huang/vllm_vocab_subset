@@ -156,7 +156,7 @@ def main():
                font=f_head, fill=FG)
         d.text((20, 62), f"Prompt：{args.prompt}", font=f_prompt, fill=DIM)
         draw_panel(img, 20, "baseline", "原版 vLLM，lm_head 262,144 詞", ACCENT_B, ev_b, r_b, t, fonts)
-        draw_panel(img, W // 2 + 10, "plugin", f"vllm_vocab_subset（{args.subset}）", ACCENT_P, ev_p, r_p, t, fonts)
+        draw_panel(img, W // 2 + 10, "plugin", f"vocab_trim（{args.subset}）", ACCENT_P, ev_p, r_p, t, fonts)
         ff.stdin.write(img.tobytes())
     ff.stdin.close()
     if ff.wait() != 0:

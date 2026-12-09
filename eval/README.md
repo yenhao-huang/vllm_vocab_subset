@@ -4,7 +4,7 @@
 
 | 服務 | 設定檔 | port | plugin |
 |---|---|---:|---|
-| plugin 版 | [../compose.gemma4.yaml](../compose.gemma4.yaml) | 8000 | 載入 `vllm_vocab_subset`（預設 `zh_en_99`） |
+| plugin 版 | [../compose.gemma4.yaml](../compose.gemma4.yaml) | 8000 | 載入 `vocab_trim`（預設 `zh_en_99`） |
 | baseline | [compose.baseline.yaml](compose.baseline.yaml) | 8001 | 不載入 |
 
 兩邊的 `vllm serve` 參數相同，也和 [../docs/perf.md](../docs/perf.md) 的量測相同（出處：[../results/20261110/](../results/20261110/) 裡各 `*.server.log` 的 `non-default args`）：

@@ -1,9 +1,9 @@
-# 原版 vLLM（不載入 vllm_vocab_subset plugin），用來和 ../compose.gemma4.yaml 比較。
+# 原版 vLLM（不載入 vocab_trim plugin），用來和 ../compose.gemma4.yaml 比較。
 # serve 參數和 ../compose.gemma4.yaml 相同（也和 docs/perf.md 的量測相同：FP8 量化、FP8 KV cache、--enforce-eager）；port 預設 8001、GPU 記憶體 0.45，可和 plugin 版同時執行。
 #   docker compose -f eval/compose.baseline.yaml up -d
 #   docker compose -f eval/compose.baseline.yaml down
 # 可用 MODEL_DIR、COMPAT_DIR、PORT、GPU_MEM 覆寫預設值。
-name: vllm-vocab-subset-baseline
+name: vocab-trim-baseline
 services:
   gemma:
     image: vllm/vllm-openai:v0.32.0-cu129
