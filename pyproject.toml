@@ -5,15 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vocab-trim"
 version = "0.1.0"
-description = "vLLM plugin: compute lm_head logits only for a fixed token subset (Gemma4, Qwen4 MTP)"
+description = "vLLM plugin: compute lm_head logits only for a fixed token subset (Gemma4, Qwen4 main model and MTP)"
 requires-python = ">=3.10"
 
 [project.entry-points."vllm.general_plugins"]
 vocab_trim = "vocab_trim:register"
 
-# The plugin source lives in src/plugin but installs as `vocab_trim`.
+# The plugin source lives in src/plugin but installs as `vocab_trim` (modes in `vocab_trim.modes`).
 [tool.setuptools]
-packages = ["vocab_trim"]
+packages = ["vocab_trim", "vocab_trim.modes"]
 
 [tool.setuptools.package-dir]
 vocab_trim = "src/plugin"

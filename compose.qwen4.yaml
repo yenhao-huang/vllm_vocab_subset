@@ -1,10 +1,13 @@
-# vLLM + vocab_trim plugin（Qwen4 MTP draft 子集詞表），在本目錄執行：
-#   docker compose -f compose.qwen4.yaml up -d                         # 啟用 plugin（預設 qwen4_mtp）
+# vLLM + vocab_trim plugin（Qwen4 主模型和 MTP draft 的 lm_head 子集詞表），在本目錄執行：
+#   docker compose -f compose.qwen4.yaml up -d                         # 主模型＋MTP 都用子集（預設 qwen4_mtp）
+#   SUBSET= MTP_SUBSET=/plugin/data/qwen4_mtp.npy docker compose -f compose.qwen4.yaml up -d   # 只換 MTP draft
 #   SUBSET= docker compose -f compose.qwen4.yaml up -d                 # 不啟用（baseline）
 #   docker compose -f compose.qwen4.yaml logs -f qwen4 | grep "vocab subset"   # 確認 plugin 生效
 #   docker compose -f compose.qwen4.yaml down
 # serve 參數取自宿主機 /home/wingene/vllm/Qwen4-35B-A3B-NVFP4.yaml（2026-12-07：MTP、Marlin MoE、記憶體 0.5、engram disk_offload）。
-# plugin 只換掉 MTP draft 的 lm_head，最後仍以完整詞表驗證，輸出不會被限制在子集內。
+# SUBSET（QWEN4_SUBSET_PATH）會換掉主模型和 MTP draft 的 lm_head，輸出只會出現子集內的 token。
+# MTP_SUBSET（QWEN4_MTP_SUBSET_PATH）只換 MTP draft，主模型仍以完整詞表驗證，輸出不受限制。
+# SUBSET 和 MTP_SUBSET 只能設一個，兩個都有值時 plugin 會報錯。
 # 預設 port 12346 和原本的 Qwen4 服務相同，請先停掉原本的容器，或用 PORT 換 port。
 # 可用 MODEL_DIR、PORT、GPU_MEM 覆寫預設值。
 name: vocab-trim-qwen4
@@ -34,7 +37,8 @@ services:
         --reasoning-parser qwen4
         --speculative-config '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}'
     environment:
-      QWEN4_MTP_SUBSET_PATH: ${SUBSET-/plugin/data/qwen4_mtp.npy}
+      QWEN4_SUBSET_PATH: ${SUBSET-/plugin/data/qwen4_mtp.npy}
+      QWEN4_MTP_SUBSET_PATH: ${MTP_SUBSET-}
       VLLM_USE_RUST_FRONTEND: 1
       VLLM_MARLIN_USE_ATOMIC_ADD: 1
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
