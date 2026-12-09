@@ -47,9 +47,9 @@ plugin 在載入模型後，從 `lm_head.weight` 挑出要保留的列，複製�
 
 ### 英文 token 的取法
 
-1. 用 Gemma 的 tokenizer 切完整的英文 mC4 validation，共 3,083,850 篇、26.5 億個 token。工具是 [`src/tools/get_en_token.py`](../src/tools/get_en_token.py)。
+1. 用 Gemma 的 tokenizer 切完整的英文 mC4 validation，共 3,083,850 篇、26.5 億個 token。工具是 [`src/tools/trim_vocab.py`](../src/tools/trim_vocab.py)。
 2. 依出現頻率排序，取到指定涵蓋率為止。
-3. **只保留純 ASCII 的 token**（`build_keep_ids.py --extra-filter ascii`）。
+3. **只保留純 ASCII 的 token**（`trim_vocab.py --extra-filter ascii`）。
 
 第 3 步是必要的：英文 mC4 是網頁資料，夾雜大量外文，涵蓋率一拉高就會混進其他文字。
 
@@ -137,14 +137,13 @@ cd plugins/vllm_vocab_subset
 # 1. 下載英文和中文的 mC4 validation（約 3.9 GB）
 src/tools/download_mc4_validation.sh data/raw/mc4_validation en:128 zh:2
 
-# 2. 統計英文 token（以下指令要在有 tokenizers 的環境執行，例如 vLLM 容器）
-python3 src/tools/get_en_token.py --data data/raw/mc4_validation/en \
-    --tokenizer /model/tokenizer.json --out data/stats/en   # 預設輸出 99%、99.9%、99.99% 三份清單
+# 2. 產生固定保留清單（需要 tokenizers）
+python3 src/tools/trim_vocab.py --tokenizer /model/tokenizer.json --out data/zh
 
-# 3. 產生保留清單
-python3 src/tools/build_keep_ids.py /model/tokenizer.json data/zh
-python3 src/tools/build_keep_ids.py /model/tokenizer.json data/zh_en_999 \
-    --profile zh_en_999 --extra data/stats/en/keep_cov999.npy --extra-filter ascii
+# 3. 統計英文詞頻，依涵蓋率篩選後直接合併固定清單
+python3 src/tools/trim_vocab.py --tokenizer /model/tokenizer.json \
+    --data data/raw/mc4_validation/en --coverage 0.999 \
+    --extra-filter ascii --out data/zh_en_999
 
 # 4. 單元測試和 microbenchmark
 python3 src/tests/test_core.py
@@ -155,7 +154,7 @@ eval/e2e/run_ab.sh results/<日期> baseline= \
     subset_zh_en_999=/plugin/data/zh_en_999.npy
 ```
 
-要改用其他涵蓋率，用 `get_en_token.py --coverage <p> ...` 指定。
+要改用其他涵蓋率，用 `trim_vocab.py --coverage <p> ...` 指定。
 
 ## 目錄結構
 

@@ -61,8 +61,7 @@ vllm_vocab_subset/
 │   │   └── __init__.py      #   entry point、核心運算 subset_logits()、替換 compute_logits、啟動檢查
 │   ├── tools/               # 產生保留清單的工具
 │   │   ├── vocab.py         #   共用：讀取 tokenizer.json、依文字分類 token
-│   │   ├── build_keep_ids.py
-│   │   ├── get_en_token.py  #   統計英文 token 頻率，輸出各涵蓋率的清單
+│   │   ├── trim_vocab.py    #   統計詞頻、按涵蓋率篩選並合併保留清單
 │   │   └── download_mc4_validation.sh
 │   └── tests/test_core.py   # 單元測試
 ├── data/
