@@ -37,7 +37,7 @@ docker compose logs gemma | grep "vocab subset"   # 確認 plugin 生效
 
 plugin 生效時，log 會出現 `vocab subset active: lm_head 262144 -> 98514 rows (37.6%)`。
 
-要換保留清單，或改 GPU 記憶體比例、port，請參考 [../README.md](../README.md#使用方式)。例如 `SUBSET=/plugin/data/zh_en_999.npy docker compose up -d`。
+要換保留清單，或改 GPU 記憶體比例、port，請參考 [../README.md](../README.md#how-to-use)。例如 `SUBSET=/plugin/data/zh_en_999.npy docker compose up -d`。
 
 ## 2. 執行 request.py
 
