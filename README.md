@@ -1,4 +1,4 @@
-# vllm_vocab_subset
+# vocab_trim
 
 This vLLM plugin speeds up generation by computing logits for a smaller vocabulary. The output layer (`lm_head`) reads fewer weights per step.
 

@@ -1,4 +1,4 @@
-# vLLM + vllm_vocab_subset plugin（Qwen4 MTP draft 子集詞表），在本目錄執行：
+# vLLM + vocab_trim plugin（Qwen4 MTP draft 子集詞表），在本目錄執行：
 #   docker compose -f compose.qwen4.yaml up -d                         # 啟用 plugin（預設 qwen4_mtp）
 #   SUBSET= docker compose -f compose.qwen4.yaml up -d                 # 不啟用（baseline）
 #   docker compose -f compose.qwen4.yaml logs -f qwen4 | grep "vocab subset"   # 確認 plugin 生效
@@ -7,7 +7,7 @@
 # plugin 只換掉 MTP draft 的 lm_head，最後仍以完整詞表驗證，輸出不會被限制在子集內。
 # 預設 port 12346 和原本的 Qwen4 服務相同，請先停掉原本的容器，或用 PORT 換 port。
 # 可用 MODEL_DIR、PORT、GPU_MEM 覆寫預設值。
-name: vllm-vocab-subset-qwen4
+name: vocab-trim-qwen4
 services:
   qwen4:
     image: vllm/vllm-openai:qwen4-arm64-cu132

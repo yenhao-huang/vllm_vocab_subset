@@ -23,7 +23,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-logger = logging.getLogger("vllm_vocab_subset")
+logger = logging.getLogger("vocab_trim")
 
 ENV_VAR = "LMHEAD_VOCAB_SUBSET_PATH"
 

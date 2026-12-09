@@ -3,17 +3,17 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vllm-vocab-subset"
+name = "vocab-trim"
 version = "0.1.0"
-description = "vLLM plugin: compute Gemma4 lm_head logits only for a fixed token subset"
+description = "vLLM plugin: compute lm_head logits only for a fixed token subset (Gemma4, Qwen4 MTP)"
 requires-python = ">=3.10"
 
 [project.entry-points."vllm.general_plugins"]
-vocab_subset = "vllm_vocab_subset:register"
+vocab_trim = "vocab_trim:register"
 
-# The plugin source lives in src/plugin but installs as `vllm_vocab_subset`.
+# The plugin source lives in src/plugin but installs as `vocab_trim`.
 [tool.setuptools]
-packages = ["vllm_vocab_subset"]
+packages = ["vocab_trim"]
 
 [tool.setuptools.package-dir]
-vllm_vocab_subset = "src/plugin"
+vocab_trim = "src/plugin"
