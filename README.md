@@ -4,8 +4,7 @@ This vLLM plugin speeds up generation by computing logits for a smaller vocabula
 
 ## Requirements
 
-- `tensor_parallel_size=1` and an unquantized `lm_head`.
-- In the `qwen4_target_mtp` and `gemma4` modes the model can only generate tokens in the keep list, so confirm that you do not need low-frequency English tokens or tokens with Japanese, Korean, Arabic, accented letters, emoji or mixed Chinese and English.
+Confirm that you do not need low-frequency English tokens or tokens with Japanese, Korean, Arabic, accented letters, emoji or mixed Chinese and English.
 
 ## How to use
 
