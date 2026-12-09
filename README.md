@@ -17,17 +17,26 @@ export QWEN4_MTP_SUBSET_PATH="$PWD/data/qwen4_mtp.npy"
 
 Look for `vocab subset active: lm_head 248320 -> 111722 rows` in the startup logs. To disable the plugin, run `unset QWEN4_MTP_SUBSET_PATH` and restart the server.
 
+Or use the [Qwen4 Compose file](compose.qwen4.yaml), which mounts the plugin and sets the subset path. Stop your existing Qwen4 container first, because both use port 12346.
+
+```bash
+docker compose -f compose.qwen4.yaml up -d
+docker compose -f compose.qwen4.yaml logs qwen4 | grep 'vocab subset active'
+```
+
+Run `SUBSET= docker compose -f compose.qwen4.yaml up -d` for the baseline.
+
 ### Gemma-4-26B-A4B
 
-The [Compose file](compose.yaml) uses vLLM v0.32.0 and `data/zh_en_99.npy`. Set `MODEL_DIR` to the model directory on your Docker host.
+The [Compose file](compose.gemma4.yaml) uses vLLM v0.32.0 and `data/zh_en_99.npy`. Set `MODEL_DIR` to the model directory on your Docker host.
 
 ```bash
 export MODEL_DIR=/path/to/gemma-4-26b-a4b-it
-docker compose up -d
-docker compose logs gemma | grep 'vocab subset active'
+docker compose -f compose.gemma4.yaml up -d
+docker compose -f compose.gemma4.yaml logs gemma | grep 'vocab subset active'
 ```
 
-Run `SUBSET= docker compose up -d` for the baseline. See the [Docker setup guide](docs/add_plugin.md) for more options.
+Run `SUBSET= docker compose -f compose.gemma4.yaml up -d` for the baseline. See the [Docker setup guide](docs/add_plugin.md) for more options.
 
 ## Methodology
 
