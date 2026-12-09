@@ -1,0 +1,23 @@
+{
+  "by_class": {
+    "extra": 53621,
+    "han": 53433,
+    "ascii_nonletter": 3981,
+    "cjk_punct": 397,
+    "byte": 256,
+    "special": 33,
+    "template_word": 1
+  },
+  "extra": {
+    "english": {
+      "kept_after_filter": 54831,
+      "new": 53621
+    }
+  },
+  "extra_filter": "ascii",
+  "profile": "qwen4_mtp",
+  "kept": 111722,
+  "kept_pct": 45.04,
+  "tokenizer_sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "coverage": 0.99
+}

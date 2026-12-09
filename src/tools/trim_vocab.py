@@ -9,7 +9,7 @@ from itertools import chain, islice
 from pathlib import Path
 
 import numpy as np
-from tokenizers import Tokenizer
+from tokenizers import Tokenizer, decoders
 
 from vocab import ASCII_CLASSES, ZH_CLASSES, load_vocab, token_class
 
@@ -71,7 +71,17 @@ class chinese_class:
 
 def merge(tokenizer, tokens, special, sources, extra_filter):
     """Keep the existing fixed token classes and union the selected ID lists."""
-    classes = [token_class(token, special) for token in tokens]
+    # ByteLevel stores UTF-8 bytes as printable characters, including spaces.
+    decoder = tokenizer.decoder
+    classes = []
+    for token in tokens:
+        if isinstance(decoder, decoders.ByteLevel) and token not in special:
+            if len(token) == 1:
+                # Preserve the full byte alphabet, including incomplete UTF-8.
+                classes.append("byte")
+                continue
+            token = decoder.decode([token])
+        classes.append(token_class(token, special))
     keep = {i: kind for i, kind in enumerate(classes) if kind in ZH_CLASSES}
     for i in tokenizer.encode("thought", add_special_tokens=False).ids:
         keep.setdefault(i, "template_word")

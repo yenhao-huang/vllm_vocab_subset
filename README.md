@@ -51,6 +51,22 @@ docker compose down
 
 **限制**：只能輸出清單裡的詞，日文、韓文和其他語言會壞掉；程式碼和 tool call 還沒測試；品質只抽樣了 3 題。詳見 [docs/perf.md](docs/perf.md#限制和尚未驗證的事項)。
 
+## Qwen4 MTP 詞表
+
+Qwen4ExpMTP 使用 `data/qwen4_mtp.npy`。安裝外掛後，在 vLLM 執行環境設定
+`QWEN4_MTP_SUBSET_PATH=/plugin/data/qwen4_mtp.npy`（假設 repo 掛在 `/plugin`）。
+只縮小草稿模型的輸出投影，主模型用完整詞表驗證。
+
+在 repo 根目錄用 Qwen4 自己的 tokenizer 和 mC4 英文驗證集重建詞表：
+
+```bash
+python3 src/tools/trim_vocab.py --tokenizer /Qwen4/tokenizer-compat/tokenizer.json \
+    --data data/raw/mc4_validation/en --coverage 0.99 \
+    --extra-filter ascii --out data/qwen4_mtp
+```
+
+99% 是 ASCII 篩選前的英文語料涵蓋率。合併時會保留基礎 byte、漢字、標點、特殊 token 及模板詞。換用其他 tokenizer 時需重新產生詞表。
+
 ## 目錄結構
 
 ```
