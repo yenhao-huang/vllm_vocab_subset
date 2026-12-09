@@ -8,14 +8,19 @@ Both models require `tensor_parallel_size=1` and an unquantized `lm_head`. Run t
 
 ### Qwen4-35B-A3B-NVFP4
 
-Install the plugin in a vLLM environment that supports `Qwen4ExpMTP`. Then start your server with your usual MTP command in the same shell.
+Install the plugin in a vLLM environment that supports `Qwen4ExpForCausalLM` and `Qwen4ExpMTP`. Then start your server with your usual MTP command in the same shell.
 
 ```bash
 python3 -m pip install --no-deps --no-build-isolation .
-export QWEN4_MTP_SUBSET_PATH="$PWD/data/qwen4_mtp.npy"
+export QWEN4_SUBSET_PATH="$PWD/data/qwen4_mtp.npy"
 ```
 
-Look for `vocab subset active: lm_head 248320 -> 111722 rows` in the startup logs. To disable the plugin, run `unset QWEN4_MTP_SUBSET_PATH` and restart the server.
+| Variable | Trimmed heads | Output |
+|---|---|---|
+| `QWEN4_SUBSET_PATH` | Main model and MTP draft | Only tokens in the subset |
+| `QWEN4_MTP_SUBSET_PATH` | MTP draft only | Full vocabulary: drafts are verified by the full main head |
+
+If both are set, the MTP draft uses `QWEN4_MTP_SUBSET_PATH`. Look for `vocab subset active: lm_head 248320 -> 111722 rows` in the startup logs, once for `Qwen4ExpForCausalLM` and once for `Qwen4ExpMTP`. To disable the plugin, unset both variables and restart the server.
 
 Or use the [Qwen4 Compose file](compose.qwen4.yaml), which mounts the plugin and sets the subset path. Stop your existing Qwen4 container first, because both use port 12346.
 
@@ -24,7 +29,7 @@ docker compose -f compose.qwen4.yaml up -d
 docker compose -f compose.qwen4.yaml logs qwen4 | grep 'vocab subset active'
 ```
 
-Run `SUBSET= docker compose -f compose.qwen4.yaml up -d` for the baseline.
+By default the Compose file trims both heads. Run `SUBSET= MTP_SUBSET=/plugin/data/qwen4_mtp.npy docker compose -f compose.qwen4.yaml up -d` to trim only the MTP draft, or `SUBSET= docker compose -f compose.qwen4.yaml up -d` for the baseline.
 
 ### Gemma-4-26B-A4B
 
@@ -42,7 +47,7 @@ Run `SUBSET= docker compose -f compose.gemma4.yaml up -d` for the baseline. See 
 
 1. **Rank tokens.** [trim_vocab.py](src/tools/trim_vocab.py) counts tokens in English mC4 using each model’s tokenizer. It selects the most frequent tokens until they cover 99% of occurrences.
 2. **Build the vocabulary.** Keep ASCII tokens from that selection, then add Han characters, punctuation, byte tokens, special tokens, and chat template tokens. Save each model’s token IDs in a separate `.npy` file.
-3. **Select output weights.** The [plugin](src/plugin/__init__.py) copies the corresponding rows from `lm_head`. **Qwen4** uses the subset for MTP drafts and verifies them against the full vocabulary. **Gemma4** can only generate tokens in the subset.
+3. **Select output weights.** The [plugin](src/plugin/__init__.py) copies the corresponding rows from `lm_head`. **Qwen4** with `QWEN4_SUBSET_PATH` and **Gemma4** can only generate tokens in the subset. **Qwen4** with `QWEN4_MTP_SUBSET_PATH` uses the subset for MTP drafts only and verifies them against the full vocabulary.
 
 <details>
 <summary>Rebuild the subset with your Qwen4 tokenizer</summary>

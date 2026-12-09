@@ -1,8 +1,13 @@
-"""vLLM general plugin: restrict the Gemma4 or Qwen4 MTP lm_head to a fixed token subset.
+"""vLLM general plugin: restrict the Gemma4 or Qwen4 lm_head to a fixed token subset.
 
-Set LMHEAD_VOCAB_SUBSET_PATH for Gemma4 or QWEN4_MTP_SUBSET_PATH for
-Qwen4ExpMTP to a model-specific .npy array of token IDs.
-When the variable is unset the plugin does nothing, so one image can run both
+Each variable points to a model-specific .npy array of token IDs:
+- LMHEAD_VOCAB_SUBSET_PATH: Gemma4ForCausalLM.
+- QWEN4_SUBSET_PATH: the Qwen4 main model (Qwen4ExpForCausalLM) and its MTP
+  draft (Qwen4ExpMTP). Output is limited to the subset.
+- QWEN4_MTP_SUBSET_PATH: only the MTP draft. The main model still verifies
+  against the full vocabulary, so output is not limited. When both Qwen4
+  variables are set, the MTP draft uses this one.
+When no variable is set the plugin does nothing, so one image can run both
 the baseline and the subset version.
 
 Requires tensor_parallel_size=1, and an unquantized lm_head.
@@ -26,6 +31,8 @@ import torch.nn.functional as F
 logger = logging.getLogger("vocab_trim")
 
 ENV_VAR = "LMHEAD_VOCAB_SUBSET_PATH"
+QWEN4_ENV_VAR = "QWEN4_SUBSET_PATH"
+QWEN4_MTP_ENV_VAR = "QWEN4_MTP_SUBSET_PATH"
 
 
 # ---------------------------------------------------------------------------
@@ -38,26 +45,37 @@ def register() -> None:
     Note: vLLM calls this once in every process, and possibly several times in
     the same process, so it must be safe to run repeatedly.
     """
-    mtp_path = os.environ.get("QWEN4_MTP_SUBSET_PATH")
-    path = mtp_path or os.environ.get(ENV_VAR)
-    if not path:
-        return
+    for model_cls, path in select_targets():
+        if hasattr(model_cls, "vocab_subset_keep_ids"):
+            continue
+        keep_ids = np.unique(np.load(path).astype(np.int64))
+        if not keep_ids.size or keep_ids[0] < 0:
+            raise ValueError("Expected a nonempty list of nonnegative token IDs")
+        model_cls.vocab_subset_keep_ids = keep_ids
+        model_cls.compute_logits = compute_logits_subset
+        logger.warning("vocab subset plugin patched %s (%d ids from %s)",
+                       model_cls.__name__, keep_ids.size, path)
 
+
+def select_targets() -> list[tuple[type, str]]:
+    """Return (model class, keep-list path) pairs from the environment variables.
+
+    Model modules are imported only when selected: each one exists only in the
+    vLLM image for that model.
+    """
+    qwen4_path = os.environ.get(QWEN4_ENV_VAR)
+    mtp_path = os.environ.get(QWEN4_MTP_ENV_VAR) or qwen4_path
+    targets = []
+    if qwen4_path:
+        from vllm.models.qwen4_exp.nvidia.model import Qwen4ExpForCausalLM
+        targets.append((Qwen4ExpForCausalLM, qwen4_path))
     if mtp_path:
-        from vllm.models.qwen4_exp.nvidia.mtp import Qwen4ExpMTP as model_cls
-    else:
-        from vllm.model_executor.models.gemma4 import Gemma4ForCausalLM as model_cls
-
-    if hasattr(model_cls, "vocab_subset_keep_ids"):
-        return
-
-    keep_ids = np.unique(np.load(path).astype(np.int64))
-    if not keep_ids.size or keep_ids[0] < 0:
-        raise ValueError("Expected a nonempty list of nonnegative token IDs")
-    model_cls.vocab_subset_keep_ids = keep_ids
-    model_cls.compute_logits = compute_logits_subset
-    logger.warning("vocab subset plugin patched %s (%d ids from %s)",
-                   model_cls.__name__, keep_ids.size, path)
+        from vllm.models.qwen4_exp.nvidia.mtp import Qwen4ExpMTP
+        targets.append((Qwen4ExpMTP, mtp_path))
+    if not targets and os.environ.get(ENV_VAR):
+        from vllm.model_executor.models.gemma4 import Gemma4ForCausalLM
+        targets.append((Gemma4ForCausalLM, os.environ[ENV_VAR]))
+    return targets
 
 
 # ---------------------------------------------------------------------------
@@ -91,21 +109,37 @@ def compute_logits_subset(
 # 3. Build the small matrix
 # ---------------------------------------------------------------------------
 
+# Small matrices already built, keyed by (lm_head weight address, keep list).
+# The Qwen4 MTP draft can share the main model's lm_head; with the same keep
+# list both models then reuse one copy instead of allocating two.
+_SUBSET_CACHE: dict[tuple[int, bytes], tuple[torch.Tensor, torch.Tensor]] = {}
+
+
 def build_subset_weight(model, dtype: torch.dtype) -> tuple[torch.Tensor, torch.Tensor]:
     """Copy the kept rows of lm_head. Returns (kept token ids, small matrix)."""
     keep_ids = model.vocab_subset_keep_ids
     check_supported(model, dtype, keep_ids)
 
     lm_head = model.lm_head
+    vocab_size = model.logits_processor.org_vocab_size
+    key = (lm_head.weight.data_ptr(), keep_ids.tobytes())
+    if key in _SUBSET_CACHE:
+        logger.warning("vocab subset active: lm_head %d -> %d rows (%.1f%%) in %s, "
+                       "sharing the copy of an identical lm_head",
+                       vocab_size, keep_ids.size, 100 * keep_ids.size / vocab_size,
+                       type(model).__name__)
+        return _SUBSET_CACHE[key]
+
     keep_idx = torch.as_tensor(keep_ids, device=lm_head.weight.device)
 
     # Make a new, separate matrix. The original lm_head must stay intact because
     # it shares its weight with the input embedding (tie_word_embeddings).
     weight = lm_head.weight.index_select(0, keep_idx).contiguous()
 
-    vocab_size = model.logits_processor.org_vocab_size
-    logger.warning("vocab subset active: lm_head %d -> %d rows (%.1f%%)",
-                   vocab_size, keep_ids.size, 100 * keep_ids.size / vocab_size)
+    logger.warning("vocab subset active: lm_head %d -> %d rows (%.1f%%) in %s",
+                   vocab_size, keep_ids.size, 100 * keep_ids.size / vocab_size,
+                   type(model).__name__)
+    _SUBSET_CACHE[key] = (keep_idx, weight)
     return keep_idx, weight
 
 
