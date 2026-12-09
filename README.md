@@ -15,12 +15,13 @@ python3 -m pip install --no-deps --no-build-isolation .
 export QWEN4_SUBSET_PATH="$PWD/data/qwen4_mtp.npy"
 ```
 
-| Variable | Trimmed heads | Output |
-|---|---|---|
-| `QWEN4_SUBSET_PATH` | Main model and MTP draft | Only tokens in the subset |
-| `QWEN4_MTP_SUBSET_PATH` | MTP draft only | Full vocabulary: drafts are verified by the full main head |
+| Mode | Variable | Trimmed heads | Output |
+|---|---|---|---|
+| `qwen4_target_mtp` | `QWEN4_SUBSET_PATH` | Target model and MTP draft | Only tokens in the subset |
+| `qwen4_mtp` | `QWEN4_MTP_SUBSET_PATH` | MTP draft only | Full vocabulary: drafts are verified by the full target head |
+| `gemma4` | `LMHEAD_VOCAB_SUBSET_PATH` | Gemma4 | Only tokens in the subset |
 
-If both are set, the MTP draft uses `QWEN4_MTP_SUBSET_PATH`. Look for `vocab subset active: lm_head 248320 -> 111722 rows` in the startup logs, once for `Qwen4ExpForCausalLM` and once for `Qwen4ExpMTP`. To disable the plugin, unset both variables and restart the server.
+Set only one variable; the plugin raises an error if more than one is set. Each mode is a module in [`src/plugin/modes/`](src/plugin/modes/). Look for `vocab subset active: lm_head 248320 -> 111722 rows` in the startup logs, once for `Qwen4ExpForCausalLM` and once for `Qwen4ExpMTP`. To disable the plugin, unset both variables and restart the server.
 
 Or use the [Qwen4 Compose file](compose.qwen4.yaml), which mounts the plugin and sets the subset path. Stop your existing Qwen4 container first, because both use port 12346.
 
