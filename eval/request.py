@@ -100,7 +100,7 @@ def fmt(v, spec):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--plugin-url", default="http://localhost:8000", help="plugin 版服務（../compose.yaml）")
+    p.add_argument("--plugin-url", default="http://localhost:8000", help="plugin 版服務（../compose.gemma4.yaml）")
     p.add_argument("--baseline-url", default="http://localhost:8001", help="baseline 服務（compose.baseline.yaml）")
     p.add_argument("--model", default="gemma-4-26b-a4b", help="--served-model-name")
     p.add_argument("--prompt", default=DEFAULT_PROMPT)

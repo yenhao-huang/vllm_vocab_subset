@@ -1,0 +1,53 @@
+# vLLM + vllm_vocab_subset plugin（Qwen4 MTP draft 子集詞表），在本目錄執行：
+#   docker compose -f compose.qwen4.yaml up -d                         # 啟用 plugin（預設 qwen4_mtp）
+#   SUBSET= docker compose -f compose.qwen4.yaml up -d                 # 不啟用（baseline）
+#   docker compose -f compose.qwen4.yaml logs -f qwen4 | grep "vocab subset"   # 確認 plugin 生效
+#   docker compose -f compose.qwen4.yaml down
+# serve 參數取自宿主機 /home/wingene/vllm/Qwen4-35B-A3B-NVFP4.yaml（2026-12-07：MTP、Marlin MoE、記憶體 0.5、engram disk_offload）。
+# plugin 只換掉 MTP draft 的 lm_head，最後仍以完整詞表驗證，輸出不會被限制在子集內。
+# 預設 port 12346 和原本的 Qwen4 服務相同，請先停掉原本的容器，或用 PORT 換 port。
+# 可用 MODEL_DIR、PORT、GPU_MEM 覆寫預設值。
+name: vllm-vocab-subset-qwen4
+services:
+  qwen4:
+    image: vllm/vllm-openai:qwen4-arm64-cu132
+    pull_policy: missing
+    restart: unless-stopped
+    entrypoint: ["bash", "-c"]
+    command:
+      - >-
+        mkdir -p /tmp/p && cp -r /plugin/pyproject.toml /plugin/src /tmp/p &&
+        pip install -q --no-deps --no-build-isolation /tmp/p &&
+        exec vllm serve /Qwen4
+        --served-model-name Qwen4-35B-A3B-NVFP4
+        --trust-remote-code
+        --max-model-len 262144
+        --gpu-memory-utilization ${GPU_MEM:-0.5}
+        --max-num-seqs 32
+        --engram-config '{"disk_offload":true}'
+        --enable-prefix-caching
+        --moe-backend marlin
+        --kv-cache-dtype fp8
+        --attention-config.indexer_kv_dtype fp8
+        --enable-auto-tool-choice
+        --tool-call-parser qwen4
+        --reasoning-parser qwen4
+        --speculative-config '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}'
+    environment:
+      QWEN4_MTP_SUBSET_PATH: ${SUBSET-/plugin/data/qwen4_mtp.npy}
+      VLLM_USE_RUST_FRONTEND: 1
+      VLLM_MARLIN_USE_ATOMIC_ADD: 1
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    ports:
+      - "${PORT:-12346}:8000"
+    ipc: host
+    volumes:
+      - .:/plugin:ro
+      - ${MODEL_DIR:-/home/wingene/transformers_models/RadixArk--Qwen4-35B-A3B-NVFP4}:/Qwen4
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]

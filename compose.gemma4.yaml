@@ -1,9 +1,9 @@
 # vLLM + vllm_vocab_subset plugin，在本目錄執行：
-#   docker compose up -d                                   # 啟用 plugin（預設 zh_en_99）
-#   SUBSET= docker compose up -d                           # 不啟用（baseline）
-#   SUBSET=/plugin/data/zh_en_999.npy docker compose up -d # 換保留清單
-#   docker compose logs -f gemma | grep "vocab subset"     # 確認 plugin 生效
-#   docker compose down
+#   docker compose -f compose.gemma4.yaml up -d                                   # 啟用 plugin（預設 zh_en_99）
+#   SUBSET= docker compose -f compose.gemma4.yaml up -d                           # 不啟用（baseline）
+#   SUBSET=/plugin/data/zh_en_999.npy docker compose -f compose.gemma4.yaml up -d # 換保留清單
+#   docker compose -f compose.gemma4.yaml logs -f gemma | grep "vocab subset"     # 確認 plugin 生效
+#   docker compose -f compose.gemma4.yaml down
 # serve 參數和 docs/perf.md 的量測（results/20261110/*.server.log）相同：線上 FP8 量化、FP8 KV cache（固定 2 GiB）、
 # --enforce-eager、--linear-backend torch、--max-num-seqs 3、--max-num-batched-tokens 4096。
 # 可用 MODEL_DIR、COMPAT_DIR、PORT 覆寫預設路徑和 port；GPU_MEM 覆寫 GPU 記憶體比例（預設 0.45，KV 大小固定，只影響啟動檢查）。

@@ -4,7 +4,7 @@
 
 | 服務 | 設定檔 | port | plugin |
 |---|---|---:|---|
-| plugin 版 | [../compose.yaml](../compose.yaml) | 8000 | 載入 `vllm_vocab_subset`（預設 `zh_en_99`） |
+| plugin 版 | [../compose.gemma4.yaml](../compose.gemma4.yaml) | 8000 | 載入 `vllm_vocab_subset`（預設 `zh_en_99`） |
 | baseline | [compose.baseline.yaml](compose.baseline.yaml) | 8001 | 不載入 |
 
 兩邊的 `vllm serve` 參數相同，也和 [../docs/perf.md](../docs/perf.md) 的量測相同（出處：[../results/20261110/](../results/20261110/) 裡各 `*.server.log` 的 `non-default args`）：
@@ -23,7 +23,7 @@ KV cache 大小是固定的，`--gpu-memory-utilization`（預設 0.45）只影�
 在 `plugins/vllm_vocab_subset` 目錄執行：
 
 ```bash
-docker compose up -d                                  # plugin 版，port 8000
+docker compose -f compose.gemma4.yaml up -d          # plugin 版，port 8000
 docker compose -f eval/compose.baseline.yaml up -d    # baseline，port 8001
 ```
 
@@ -32,12 +32,12 @@ docker compose -f eval/compose.baseline.yaml up -d    # baseline，port 8001
 ```bash
 curl -s localhost:8000/v1/models    # 有回傳 gemma-4-26b-a4b 表示可以接受請求
 curl -s localhost:8001/v1/models
-docker compose logs gemma | grep "vocab subset"   # 確認 plugin 生效
+docker compose -f compose.gemma4.yaml logs gemma | grep "vocab subset"   # 確認 plugin 生效
 ```
 
 plugin 生效時，log 會出現 `vocab subset active: lm_head 262144 -> 98514 rows (37.6%)`。
 
-要換保留清單，或改 GPU 記憶體比例、port，請參考 [../README.md](../README.md#how-to-use)。例如 `SUBSET=/plugin/data/zh_en_999.npy docker compose up -d`。
+要換保留清單，或改 GPU 記憶體比例、port，請參考 [../README.md](../README.md#how-to-use)。例如 `SUBSET=/plugin/data/zh_en_999.npy docker compose -f compose.gemma4.yaml up -d`。
 
 ## 2. 執行 request.py
 
@@ -137,6 +137,6 @@ python3 eval/make_video.py --prompt "用三句話介紹台北" --out docs/demo.m
 ## 關閉服務
 
 ```bash
-docker compose down
+docker compose -f compose.gemma4.yaml down
 docker compose -f eval/compose.baseline.yaml down
 ```
