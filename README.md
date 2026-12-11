@@ -73,6 +73,6 @@ python3 src/tools/trim_vocab.py --tokenizer /Qwen4/tokenizer-compat/tokenizer.js
 | Qwen4 MTP, end-to-end throughput | 248,320 → 111,722 | 52.44 tok/s | 56.50 tok/s | **7.7%** |
 | Gemma4, decode throughput | 262,144 → 98,514 | 33.19 tok/s | 41.06 tok/s | **23.7%** |
 
-**Qwen4.** We ran four prompts three times each, one request at a time, with 256 output tokens per request. Mean latency fell **7.2%**, from 4.881 s to 4.531 s. MTP acceptance fell from 59.1% to 58.1%. Output text differed in all 12 pairs. We did not evaluate answer quality.
+**Qwen4.** We ran four prompts three times each, one request at a time, with 256 output tokens per request. Mean latency fell **7.2%**, from 4.881 s to 4.531 s. MTP acceptance fell from 59.1% to 58.1%. Output text differed in all 12 pairs. We did not evaluate answer quality. See the [comparison video](docs/baseline_vs_plugin_qwen4.mp4).
 
 **Gemma4.** One of three sample prompts produced different wording. The vocabulary can limit output in other languages. See the [benchmark report](docs/perf.md) and [comparison video](docs/baseline_vs_plugin.mp4).
